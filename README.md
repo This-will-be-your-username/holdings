@@ -1,3 +1,5 @@
+<img src="web/static/icon.svg" alt="" width="48" align="left">
+
 # Holdings
 
 A personal investment tracker for Australian investors. It measures **your own** performance from the transactions you record, estimates Australian tax and capital gains, and tells you what a sale would cost before you make it.
