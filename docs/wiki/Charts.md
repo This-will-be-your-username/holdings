@@ -22,7 +22,7 @@ Quick ranges: **1M, 3M, 6M, YTD, FY** (the Australian financial year from 1 July
 
 Drag across the chart to shade a period. A bar shows the dates and length, and the table below switches to that period: for each line the **start**, **end**, **change** in dollars and percent, and the **invested** amount at the end. **Zoom in** makes the highlight the visible range; **Clear** removes it (so does clicking or double-clicking the chart). Hover for a crosshair and every line's value on that date.
 
-> The value view includes money you added or took out, so a jump from a big purchase looks like growth. Use **Gain / loss** or **Price index** to judge performance.
+> The **change** and **%** in the table count investment earnings only: money you added or took out during the period is excluded, so a big purchase doesn't look like growth. The % is earnings divided by the opening value plus net money added. The **Value** line itself still rises with purchases; the dashed *money invested* line shows the gap, and **Gain / loss** charts earnings directly.
 
 ## On a phone
 

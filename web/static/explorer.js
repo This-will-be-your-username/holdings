@@ -273,15 +273,27 @@
       for (i = a; i <= b; i++) if (l.y[i] !== null) { s = l.y[i]; break; }
       for (i = b; i >= a; i--) if (l.y[i] !== null) { e = l.y[i]; break; }
       if (s === null || e === null) return '<tr><td>' + dot(l) + esc(l.name) + '</td><td class="r" colspan="5">no data</td></tr>';
-      var ch = e - s, pct = Math.abs(s) > 1e-9 ? ch / Math.abs(s) * 100 : null, cls = ch > 0 ? 'pos' : ch < 0 ? 'neg' : '';
       var idx = st.metric === 'index';
+      var ch = e - s, pct = Math.abs(s) > 1e-9 ? ch / Math.abs(s) * 100 : null;
+      if (!idx && l.inv) {
+        // Growth is investment earnings only: strip out money added or withdrawn during the period.
+        var ivStart = null;
+        for (i = a; i <= b; i++) if (l.inv[i] !== null) { ivStart = l.inv[i]; break; }
+        if (ivStart !== null && ivEnd !== null) {
+          var vs = st.metric === 'gain' ? s + ivStart : s, ve = st.metric === 'gain' ? e + ivEnd : e;
+          ch = (ve - ivEnd) - (vs - ivStart);
+          var base = vs + (ivEnd - ivStart); // opening value plus net capital added
+          pct = base > 1e-9 ? ch / base * 100 : null;
+        }
+      }
+      var cls = ch > 0 ? 'pos' : ch < 0 ? 'neg' : '';
       return '<tr><td>' + dot(l) + esc(l.name) + '</td><td class="r">' + fmtFull(s) + '</td><td class="r">' + fmtFull(e) + '</td>' +
         '<td class="r ' + cls + '">' + (idx ? (ch >= 0 ? '+' : '') + ch.toFixed(1) + ' pts' : (ch >= 0 ? '+' : '-') + money(Math.abs(ch), 0)) + '</td>' +
         '<td class="r ' + cls + '">' + (pct === null ? '—' : (pct >= 0 ? '+' : '') + pct.toFixed(1) + '%') + '</td>' +
         '<td class="r">' + (ivEnd === null ? '—' : money(ivEnd, 0)) + '</td></tr>';
     }).join('');
     tbl.innerHTML = head + '<tbody>' + rows + '</tbody>';
-    var note = { value: 'Value changes include money you added or took out. Use Gain / loss or Price index to compare how investments actually performed.', gain: 'Gain / loss is value minus the money you put in (net of sales); it excludes distributions paid out as cash.', index: 'Price index starts each investment at 100 on the first day of the range, so lines are directly comparable regardless of how much you hold.' }[st.metric];
+    var note = { value: 'Change and % count investment earnings only: money you added or took out during the period is excluded (% is earnings over opening value plus net money added).', gain: 'Gain / loss is value minus the money you put in (net of sales); it excludes distributions paid out as cash. Change and % are earnings over the period, excluding money added or taken out.', index: 'Price index starts each investment at 100 on the first day of the range, so lines are directly comparable regardless of how much you hold.' }[st.metric];
     $('xp-note').textContent = note;
     if (window.FT && FT.labelTables) FT.labelTables();
   }
